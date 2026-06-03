@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dl5gtnsor1lfo"]
+
+[ext_resource type="Script" uid="uid://dxxe2mgtguj2y" path="res://ConnectMenu.cs" id="1_g1sd1"]
+
+[node name="ConnectMenu" type="VBoxContainer" unique_id=1299614795]
+script = ExtResource("1_g1sd1")
+
+[node name="IpInput" type="LineEdit" parent="." unique_id=1885595191]
+custom_minimum_size = Vector2(128, 32)
+layout_mode = 2
+placeholder_text = "IP address"
+alignment = 1
+
+[node name="ConnectBtn" type="Button" parent="." unique_id=385063878]
+layout_mode = 2
+text = "Connect"

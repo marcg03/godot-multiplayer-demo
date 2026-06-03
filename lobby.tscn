@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://5t3kpd7n71d"]
+
+[ext_resource type="Script" uid="uid://dvdfc883daheh" path="res://Lobby.cs" id="1_ll2xe"]
+[ext_resource type="PackedScene" uid="uid://dl5gtnsor1lfo" path="res://connect_menu.tscn" id="2_xrgmn"]
+
+[node name="Node2D" type="Node2D" unique_id=1361843940]
+script = ExtResource("1_ll2xe")
+
+[node name="MainMenu" type="HBoxContainer" parent="." unique_id=595538184]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Host" type="Button" parent="MainMenu" unique_id=435507788]
+custom_minimum_size = Vector2(128, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Host"
+
+[node name="ConnectMenu" parent="MainMenu" unique_id=1299614795 instance=ExtResource("2_xrgmn")]
+layout_mode = 2
+
+[connection signal="pressed" from="MainMenu/Host" to="." method="OnHost"]
+[connection signal="OnConnect" from="MainMenu/ConnectMenu" to="." method="OnConnect"]
