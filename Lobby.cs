@@ -3,41 +3,51 @@ using Godot;
 
 public partial class Lobby : Node2D
 {
-    [Export]
-    public PackedScene PlayerScene;
+	[Export]
+	public PackedScene ArenaScene;
 
-    [Export]
-    public PackedScene ArenaScene;
+	private Button _hostBtn;
+	private ConnectMenu _connectMenu;
 
-    private void OnConnect(string ip)
-    {
-        var peer = new ENetMultiplayerPeer();
+	public override void _Ready()
+	{
+		_hostBtn = GetNode<Button>("MainMenu/Host");
+		_connectMenu = GetNode<ConnectMenu>("MainMenu/ConnectMenu");
+	}
 
-        Multiplayer.ConnectedToServer += OnConnectedToServer;
-        Multiplayer.ConnectionFailed += OnConnectionFailed;
+	private void OnConnect(string ip)
+	{
+		_hostBtn.Disabled = _connectMenu.Disabled = true;
 
-        peer.CreateClient(ip, 7777);
-        Multiplayer.MultiplayerPeer = peer;
-    }
+		var peer = new ENetMultiplayerPeer();
 
-    private void OnHost()
-    {
-        var peer = new ENetMultiplayerPeer();
-        peer.CreateServer(7777);
-        Multiplayer.MultiplayerPeer = peer;
+		Multiplayer.ConnectedToServer += OnConnectedToServer;
+		Multiplayer.ConnectionFailed += OnConnectionFailed;
 
-        GetTree().ChangeSceneToPacked(ArenaScene);
-    }
+		peer.CreateClient(ip, 7777);
+		Multiplayer.MultiplayerPeer = peer;
+	}
 
-    void OnConnectedToServer()
-    {
-        GD.Print("Connected to served... changing scene");
-        GetTree().ChangeSceneToPacked(ArenaScene);
-    }
+	private void OnHost()
+	{
+		var peer = new ENetMultiplayerPeer();
+		peer.CreateServer(7777);
+		Multiplayer.MultiplayerPeer = peer;
 
-    void OnConnectionFailed()
-    {
-        GD.Print("Failed to connect");
-        Multiplayer.MultiplayerPeer = null;
-    }
+		GetTree().ChangeSceneToPacked(ArenaScene);
+	}
+
+	void OnConnectedToServer()
+	{
+		GD.Print("Connected to served... changing scene");
+		GetTree().ChangeSceneToPacked(ArenaScene);
+	}
+
+	void OnConnectionFailed()
+	{
+		_hostBtn.Disabled = _connectMenu.Disabled = false;
+
+		GD.Print("Failed to connect");
+		Multiplayer.MultiplayerPeer = null;
+	}
 }

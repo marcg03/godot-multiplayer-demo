@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://rhda7iuxosgf"]
 
-[ext_resource type="PackedScene" uid="uid://cqmx0tvyrxoq0" path="res://player.tscn" id="1_ubfh8"]
+[ext_resource type="Script" uid="uid://bo327vrnhucgb" path="res://Arena.cs" id="1_ubfh8"]
+[ext_resource type="PackedScene" uid="uid://cqmx0tvyrxoq0" path="res://player.tscn" id="2_444vf"]
 
 [node name="Node2D" type="Node2D" unique_id=444598069]
+script = ExtResource("1_ubfh8")
+PlayerScene = ExtResource("2_444vf")
 
-[node name="Player" parent="." unique_id=110917097 instance=ExtResource("1_ubfh8")]
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=397735753]
+_spawnable_scenes = PackedStringArray("uid://cqmx0tvyrxoq0")
+spawn_path = NodePath("../Players")
+
+[node name="Players" type="Node2D" parent="." unique_id=493219204]

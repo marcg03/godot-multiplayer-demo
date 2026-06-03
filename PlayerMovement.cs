@@ -15,6 +15,9 @@ public partial class PlayerMovement : Node2D
 
 	public override void _Process(double delta)
 	{
+		if (!IsMultiplayerAuthority())
+			return;
+
 		if (target is Vector2 t)
 		{
 			Position = Position.MoveToward(t, Velocity * (float)delta);

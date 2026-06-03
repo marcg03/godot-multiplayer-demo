@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dvdfc883daheh" path="res://Lobby.cs" id="1_ll2xe"]
 [ext_resource type="PackedScene" uid="uid://dl5gtnsor1lfo" path="res://connect_menu.tscn" id="2_xrgmn"]
+[ext_resource type="PackedScene" uid="uid://rhda7iuxosgf" path="res://arena.tscn" id="3_1gg6n"]
 
 [node name="Node2D" type="Node2D" unique_id=1361843940]
 script = ExtResource("1_ll2xe")
+ArenaScene = ExtResource("3_1gg6n")
 
 [node name="MainMenu" type="HBoxContainer" parent="." unique_id=595538184]
 offset_right = 40.0

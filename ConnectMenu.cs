@@ -3,6 +3,21 @@ using Godot;
 
 public partial class ConnectMenu : VBoxContainer
 {
+	[Export]
+	public bool Disabled
+	{
+		get => _disabled;
+		set
+		{
+			_disabled = value;
+			_connectBtn.Disabled = value;
+			_ipInput.Editable = !value;
+		}
+	}
+
+	private bool _disabled;
+
+	private Button _connectBtn;
 	private LineEdit _ipInput;
 
 	[Signal]
@@ -12,8 +27,8 @@ public partial class ConnectMenu : VBoxContainer
 	{
 		_ipInput = GetNode<LineEdit>("IpInput");
 
-		var connectBtn = GetNode<Button>("ConnectBtn");
-		connectBtn.Pressed += OnConnectPressed;
+		_connectBtn = GetNode<Button>("ConnectBtn");
+		_connectBtn.Pressed += OnConnectPressed;
 	}
 
 	private void OnConnectPressed()
